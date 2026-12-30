@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d1630">
 <title>KK House 3D Plan</title>
-<meta name="description" content="KK House 3D Plan: an interactive 3D model of a two-storey house, built from its floor plans. Walk through every room, see it by day and by night, and explore the structure and sun shading.">
+<meta name="description" content="KK House 3D Plan: an interactive 3D model of a two-storey house, built from its floor plans. Version 2 adds three balconies, full-wall cupboards, new washrooms and a crown on the stair room. Walk through every room, by day and by night.">
 <meta property="og:title" content="KK House 3D Plan">
 <meta property="og:description" content="An interactive 3D model of a two-storey house, built from its floor plans.">
 <meta property="og:image" content="assets/hero.jpg">
@@ -58,6 +58,8 @@ section{padding:76px 0}
 h2{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:600;margin:0 0 10px}
 .lead{max-width:600px;color:var(--muted);margin:0 0 34px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.newv{padding-bottom:0}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,22,48,.12)}
 .card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#dde3e8}
@@ -83,10 +85,10 @@ ul.ticks li::before{content:"";position:absolute;left:0;top:.55em;width:12px;hei
 footer{background:#0a1126;color:#c9d3e4;padding:28px 0 calc(28px + var(--sab));font-size:13.5px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:#fff}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.grid,.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
   .wrap{width:calc(100% - 32px - var(--sal) - var(--sar))}
-  .grid,.steps{grid-template-columns:1fr}nav.links{display:none}section{padding:56px 0}
+  .grid,.grid.g4,.steps{grid-template-columns:1fr}nav.links{display:none}section{padding:56px 0}
   .hero .wrap{padding-bottom:calc(64px + var(--sab))}
   .hero p{font-size:16px;margin-bottom:22px}
   .btns{flex-direction:column;align-items:stretch;gap:6px}
@@ -100,19 +102,19 @@ footer a{color:#fff}
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><span>KK</span>KK House</a>
-  <nav class="links" aria-label="Sections"><a href="#explore">Explore</a><a href="#plans">Plans</a><a href="#how">How to use</a></nav>
+  <nav class="links" aria-label="Sections"><a href="#new">New</a><a href="#explore">Explore</a><a href="#plans">Plans</a><a href="#how">How to use</a></nav>
 </div></header>
 
 <main>
 <section class="hero" aria-label="KK House 3D Plan" style="padding:0">
   <picture>
     <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/hero-tall.jpg">
-    <img src="assets/hero.jpg" alt="KK House in 3D: a white two-storey house with wooden shutters, front steps, a lawn and a gate" fetchpriority="high">
+    <img src="assets/hero.jpg" alt="KK House in 3D: a white two-storey house with a balcony over the porch, a crowned stair tower, front steps, a lawn and a gate" fetchpriority="high">
   </picture>
   <div class="wrap">
-    <div class="eyebrow">Interactive 3D plan</div>
+    <div class="eyebrow">Interactive 3D plan · Version 2</div>
     <h1 class="serif">KK House</h1>
-    <p>A two-storey home, modelled from its plans. Walk through every room, by day and by night.</p>
+    <p>A two-storey home, modelled from its plans. Version 2 adds balconies, full-wall cupboards and a crown on the stair room. Walk through every room, by day and by night.</p>
     <div class="btns">
       <a class="btn primary" href="house/">Open the 3D house</a>
       <a class="link" href="house/?tour=1"><span class="pl"></span>Play the tour</a>
@@ -124,9 +126,26 @@ footer a{color:#fff}
 <div class="facts" aria-label="Key figures"><div class="wrap">
   <div class="fact"><b>2 floors</b><span>Ready for one more</span></div>
   <div class="fact"><b>~1,350 sq ft</b><span>On each floor</span></div>
-  <div class="fact"><b>15 places</b><span>Rooms, lawn and angan to walk through</span></div>
+  <div class="fact"><b>3 balconies</b><span>On the first floor</span></div>
   <div class="fact"><b>21 pillars</b><span>RCC frame from the plans</span></div>
 </div></div>
+
+<section id="new" class="newv">
+  <div class="wrap">
+    <h2 class="serif">New in version 2</h2>
+    <p class="lead">The same plan, walls and rooms, with these additions on the first floor and the roof.</p>
+    <div class="grid g4">
+      <a class="card" href="house/?tour=1&amp;step=33"><img src="assets/v2-crown.jpg" alt="The stair room on the roof with a white crown of tall points and deep scoops around the water tank" loading="lazy">
+        <div class="t"><h3>A crown on the roof</h3><p>Plastered points with deep scoops between them, around the water tank. Two patterns to pick from.</p><span class="go">See the crown →</span></div></a>
+      <a class="card" href="house/?tour=1&amp;step=30"><img src="assets/v2-balcony.jpg" alt="A long first floor balcony with a steel railing and a teak top rail" loading="lazy">
+        <div class="t"><h3>Three balconies</h3><p>At the kitchen over the porch, a long one on the south side, and a triangle at the back.</p><span class="go">See the balconies →</span></div></a>
+      <a class="card" href="house/?tour=1&amp;step=34"><img src="assets/v2-cupboard.jpg" alt="A walnut cupboard wall with open doors, hanging clothes, shelves behind fluted glass and a dresser" loading="lazy">
+        <div class="t"><h3>Cupboards</h3><p>A full wall in every bed room: wood doors with slim pulls, a lit glass bay, a dresser and a loft. Tap a door to open it.</p><span class="go">Open a cupboard →</span></div></a>
+      <a class="card" href="house/?tour=1&amp;step=35"><img src="assets/v2-washroom.jpg" alt="A walk-in shower behind clear glass, with veined stone walls" loading="lazy">
+        <div class="t"><h3>Washrooms</h3><p>A walk-in shower or a stone bath, a wall-hung WC and a stone counter with a backlit mirror.</p><span class="go">See the washrooms →</span></div></a>
+    </div>
+  </div>
+</section>
 
 <section id="explore">
   <div class="wrap">
@@ -157,6 +176,7 @@ footer a{color:#fff}
         <li>Ground floor: two bedrooms, a guest room, two baths, dining hall, modular kitchen and outer hall.</li>
         <li>First floor: the same rooms, with a large dining hall and lounge.</li>
         <li>An open stair, a front lawn with steps to the gate, and side steps down to the angan.</li>
+        <li>Version 2: three first floor balconies, a full-wall cupboard with a loft in every bed room, windows with four folding shutters, new washrooms and a crown on the stair room.</li>
       </ul>
       <a class="btn dark" href="house/">Open the 3D house</a>
     </div>
@@ -172,7 +192,7 @@ footer a{color:#fff}
       <div><b>Look around</b><p>Drag or swipe to turn. Pinch or scroll to zoom.</p></div>
       <div><b>Pick a floor</b><p>Tap Ground or First to see it as a map.</p></div>
       <div><b>Step into a room</b><p>Tap a room, then use the doors or Next.</p></div>
-      <div><b>Play the tour</b><p>About ten minutes, with pause and stop.</p></div>
+      <div><b>Play the tour</b><p>About twelve minutes, with pause and stop.</p></div>
     </div>
   </div>
 </section>
@@ -182,7 +202,7 @@ footer a{color:#fff}
     <h2 class="serif">See it for yourself</h2>
     <p>Open the model and walk in.</p>
     <div class="btns"><a class="btn primary" href="house/">Open the 3D house</a><a class="link" href="house/?tour=1"><span class="pl"></span>Play the tour</a></div>
-    <p class="note">Column, beam, slab and footing sizes in the model are indicative only. A licensed structural engineer must design and sign off the final sizes and steel after a soil test. Site sizes are estimates.</p>
+    <p class="note">Column, beam, slab and footing sizes in the model are indicative only. The balconies, the roof crown and the cupboard lofts add weight to the frame, so a licensed structural engineer must design them and sign off all final sizes and steel after a soil test. Site sizes are estimates.</p>
   </div>
 </section>
 </main>
