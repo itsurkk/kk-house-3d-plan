@@ -237,7 +237,8 @@ body.phone #rose span{font-size:13px}
 body.phone #tourCtl{top:calc(10px + var(--sat));left:calc(10px + var(--sal))}
 body.phone #cap{bottom:calc(10px + var(--sab))}
 body.phone #outPills button,body.phone #doorPills button{min-height:40px;font-size:13px;padding:0 14px}
-body.phone #wtHint{top:calc(12px + var(--sat));bottom:auto}
+body.phone #wtHint{top:calc(10px + var(--sat));bottom:auto;left:calc(124px + var(--sal));right:calc(10px + var(--sar));transform:none;width:auto;max-width:none;text-align:left;white-space:normal}
+body.phone.land #wtHint{left:calc(108px + var(--sal))}
 body.phone #miniWrap{top:calc(10px + var(--sat));left:calc(10px + var(--sal))}
 body.phone #wtPanel{top:auto;left:calc(8px + var(--sal));right:calc(8px + var(--sar));bottom:calc(var(--bb) + 6px);width:auto;max-height:calc(100% - var(--bb) - 150px)}
 body.phone #wtPanel .wtArrows button{width:44px;height:44px}
@@ -263,6 +264,18 @@ body.phone.land #navBar .nb > button{min-height:46px;flex-direction:row;gap:6px;
 body.phone.land{--bb:calc(60px + var(--sab))}
 body.phone.land.touring{--bb:0px}
 body.phone.land .pop,body.phone.land.sheetPanel #panel{left:auto;right:calc(8px + var(--sar));width:min(420px,60vw);max-height:92vh;max-height:92dvh}
+
+/* room view on phones: room gets the space, a fade behind the name, short buttons */
+body.phone #wtThumbs{display:none!important}
+body.phone #wtRoom .wtName,body.phone.land #wtRoom .wtName{left:0;right:0;max-width:none;bottom:var(--bb);padding:34px calc(12px + var(--sar)) 10px calc(12px + var(--sal));background:linear-gradient(180deg,rgba(8,14,32,0) 0%,rgba(8,14,32,.62) 38%,rgba(8,14,32,.82) 100%);text-shadow:none}
+body.phone .wtBtns{max-width:none;gap:6px}
+body.phone #wtRoom .wtBtn{font-size:0;padding:0 14px;min-width:48px}
+body.phone #wtRoom .wtBtn::after{font:700 13.5px Manrope,sans-serif}
+body.phone #wt360::after{content:"360°"}body.phone #wtMap::after{content:"← Map"}
+body.phone #wtPrev::after{content:"‹ Prev"}body.phone #wtNext::after{content:"Next ›"}body.phone #wtRoomLight::after{content:"Light"}
+body.phone #wtRFloor,body.phone #wtRDims{opacity:1}
+body.phone #wtRDims{margin:2px 0 8px}
+body.phone.land #wtRoom .wtName{padding-top:20px}
 #noGL{max-width:340px;margin:0 auto;font:600 14px/1.5 Manrope,sans-serif;color:#e9eef6}
 #panel .homeLink{display:inline-block;margin:4px 0 2px;font:700 13px Manrope,sans-serif;color:var(--acc);text-decoration:none}#panel .homeLink:hover{text-decoration:underline}
 </style>
