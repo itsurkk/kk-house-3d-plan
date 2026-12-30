@@ -21,7 +21,8 @@ Quick links: [3D house](house/) · [Play the tour](house/?tour=1) · [Walk-throu
 ## How it's built
 
 - `index.html` is the portfolio front page.
-- `house/index.html` is the 3D page: one self-contained file with [three.js](https://threejs.org) r160 bundled in, so it needs no server or build step and works on phones.
+- `house/index.html` is the 3D page, and `house/app.js` holds its code with [three.js](https://threejs.org) r160 bundled in. It needs no server or build step.
+- On phones the 3D page has a bottom bar within thumb reach, menus that slide up from the bottom, and it only draws while something moves, to save battery.
 - `assets/` holds the pictures used on the front page.
 
 To run it locally, open `index.html` in a browser, or serve the folder with any static server, for example `python3 -m http.server`.

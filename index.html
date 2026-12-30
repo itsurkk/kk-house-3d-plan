@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1630">
 <title>KK House 3D Plan</title>
 <meta name="description" content="KK House 3D Plan: an interactive 3D model of a two-storey house, built from its floor plans. Walk through every room, see it by day and by night, and explore the structure and sun shading.">
 <meta property="og:title" content="KK House 3D Plan">
@@ -12,51 +13,61 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0d1630;--navy2:#16244a;--cream:#f4efe6;--ink:#1d2630;--muted:#5d6874;--gold:#c9a043;--line:#e2dccf}
+:root{--navy:#0d1630;--cream:#f4efe6;--ink:#1d2630;--muted:#5d6874;--gold:#c9a043;--line:#e2dccf;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif}
-a{color:inherit}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
 .serif{font-family:'Cormorant Garamond',Georgia,serif}
-.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
-header.top{position:absolute;inset:0 0 auto 0;z-index:2}
-header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-.brand{font:600 24px/1 'Cormorant Garamond',Georgia,serif;color:#fff;text-decoration:none;letter-spacing:.02em}
-.brand span{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;border:1px solid rgba(255,255,255,.6);border-radius:8px;font-size:17px;vertical-align:middle}
-nav.links a{color:#fff;text-decoration:none;font:700 13px Manrope,sans-serif;margin-left:18px;opacity:.9}
+.wrap{width:min(1120px,calc(100% - 40px - var(--sal) - var(--sar)));margin:0 auto}
+header.top{position:absolute;inset:0 0 auto 0;z-index:3;padding-top:var(--sat)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font:600 24px/1 'Cormorant Garamond',Georgia,serif;color:#fff;text-decoration:none;letter-spacing:.02em}
+.brand span{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(255,255,255,.65);border-radius:9px;font-size:17px}
+nav.links a{color:#fff;text-decoration:none;font:700 13px Manrope,sans-serif;margin-left:20px;opacity:.9}
 nav.links a:hover{opacity:1;text-decoration:underline}
-.hero{position:relative;min-height:min(92vh,760px);display:flex;align-items:flex-end;color:#fff;background:#203050 url(assets/hero.jpg) center/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,32,.55) 0%,rgba(8,14,32,.1) 38%,rgba(8,14,32,.78) 100%)}
-.hero .wrap{position:relative;padding:120px 0 56px}
-.eyebrow{font:800 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e7cf95}
-.hero h1{font-size:clamp(44px,8vw,88px);line-height:.98;font-weight:600;margin:10px 0 14px}
-.hero p{max-width:620px;font-size:clamp(15px,2vw,18px);color:#e9edf3;margin:0 0 26px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:26px;font:800 15px Manrope,sans-serif;text-decoration:none;border:1px solid transparent}
-.btn.primary{background:var(--gold);color:#1d1a12}
-.btn.light{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:#203050;overflow:hidden}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero picture img{animation:drift 26s ease-in-out infinite alternate;transform-origin:60% 55%}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.09) translate(-1%,-1%)}}
+@media (prefers-reduced-motion:reduce){.hero picture img{animation:none}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,32,.5) 0%,rgba(8,14,32,0) 30%,rgba(8,14,32,0) 48%,rgba(8,14,32,.82) 100%)}
+.hero .wrap{position:relative;z-index:2;padding:0 0 calc(56px + var(--sab))}
+.eyebrow{font:800 12px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ecd59c}
+.hero h1{font-size:clamp(56px,10vw,112px);line-height:.92;font-weight:600;margin:8px 0 14px;letter-spacing:-.01em}
+.hero p{max-width:520px;font-size:clamp(16px,2vw,19px);color:#e9edf3;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:30px;font:800 16px Manrope,sans-serif;text-decoration:none;border:1px solid transparent;transition:transform .15s,filter .15s}
+.btn.primary{background:var(--gold);color:#1d1a12;box-shadow:0 10px 30px rgba(201,160,67,.35)}
 .btn.dark{background:var(--navy);color:#fff}
-.btn:hover{filter:brightness(1.06)}
-.btn:focus-visible,.card a:focus-visible,nav.links a:focus-visible{outline:3px solid #9fc0ff;outline-offset:2px}
-.play::before{content:"";border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent currentColor}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.link{display:inline-flex;align-items:center;gap:10px;min-height:48px;color:#fff;font:800 15px Manrope,sans-serif;text-decoration:none}
+.link .pl{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7)}
+.link .pl::before{content:"";margin-left:3px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff}
+.link:hover{text-decoration:underline}
+.btn:focus-visible,.link:focus-visible,.card:focus-visible,nav.links a:focus-visible,.brand:focus-visible{outline:3px solid #9fc0ff;outline-offset:3px}
+.cue{position:absolute;z-index:2;left:50%;bottom:calc(14px + var(--sab));transform:translateX(-50%);width:22px;height:34px;border:2px solid rgba(255,255,255,.6);border-radius:12px}
+.cue::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
 .facts{background:var(--navy);color:#fff}
 .facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:26px 0}
-.fact b{display:block;font:600 34px/1 'Cormorant Garamond',Georgia,serif;color:#fff}
+.fact b{display:block;font:600 34px/1 'Cormorant Garamond',Georgia,serif}
 .fact span{font-size:13px;color:#b9c4d8}
-section{padding:72px 0}
-h2{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:600;margin:0 0 10px}
-.lead{max-width:680px;color:var(--muted);margin:0 0 34px}
+section{padding:76px 0}
+h2{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:600;margin:0 0 10px}
+.lead{max-width:600px;color:var(--muted);margin:0 0 34px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,22,48,.12)}
 .card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#dde3e8}
-.card .t{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .t{padding:16px 20px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card h3{margin:0;font:600 26px/1.1 'Cormorant Garamond',Georgia,serif}
 .card p{margin:0;color:var(--muted);font-size:14.5px}
-.card a{margin-top:auto;padding-top:8px;font:800 13px Manrope,sans-serif;color:#7c5f1d;text-decoration:none}
-.card a:hover{text-decoration:underline}
-.split{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.split img{width:100%;border-radius:16px;border:1px solid var(--line);display:block;background:#dde3e8}
-ul.ticks{list-style:none;padding:0;margin:0 0 26px}
+.card .go{margin-top:auto;padding-top:8px;font:800 13px Manrope,sans-serif;color:#7c5f1d}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.split img{width:100%;border-radius:18px;border:1px solid var(--line);display:block;background:#dde3e8}
+ul.ticks{list-style:none;padding:0;margin:0 0 28px}
 ul.ticks li{position:relative;padding-left:28px;margin:10px 0}
 ul.ticks li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--gold)}
 .howto{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -65,58 +76,75 @@ ul.ticks li::before{content:"";position:absolute;left:0;top:.55em;width:12px;hei
 .steps div::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font:800 14px Manrope,sans-serif;margin-bottom:10px}
 .steps b{display:block;margin-bottom:4px}
 .steps p{margin:0;font-size:14px;color:var(--muted)}
-.note{font-size:13px;color:var(--muted);background:#fbf6ea;border:1px solid #eadfc2;border-radius:12px;padding:12px 14px;max-width:760px}
-footer{background:var(--navy);color:#c9d3e4;padding:36px 0;font-size:13.5px}
+.cta{background:var(--navy);color:#fff;text-align:center}
+.cta p{color:#b9c4d8;margin:0 auto 26px;max-width:520px}
+.cta .btns{justify-content:center}
+.note{font-size:13px;color:#b9c4d8;max-width:640px;margin:34px auto 0}
+footer{background:#0a1126;color:#c9d3e4;padding:28px 0 calc(28px + var(--sab));font-size:13.5px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:#fff}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.grid,.steps{grid-template-columns:1fr}nav.links{display:none}section{padding:52px 0}.hero .wrap{padding-bottom:40px}.btn{flex:1 1 100%;justify-content:center}}
+@media(max-width:600px){
+  .wrap{width:calc(100% - 32px - var(--sal) - var(--sar))}
+  .grid,.steps{grid-template-columns:1fr}nav.links{display:none}section{padding:56px 0}
+  .hero .wrap{padding-bottom:calc(64px + var(--sab))}
+  .hero p{font-size:16px;margin-bottom:22px}
+  .btns{flex-direction:column;align-items:stretch;gap:6px}
+  .btn{width:100%}
+  .link{justify-content:center}
+  .fact b{font-size:28px}
+}
+@media(max-height:500px) and (orientation:landscape){.hero h1{font-size:52px;margin:4px 0 8px}.hero p{display:none}.hero .wrap{padding-bottom:calc(22px + var(--sab))}.cue{display:none}.btns{flex-direction:row}.btn{width:auto}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><span>KK</span>KK House</a>
-  <nav class="links" aria-label="Sections"><a href="#explore">Explore</a><a href="#plans">Plans</a><a href="#structure">Structure</a><a href="#how">How to use</a></nav>
+  <nav class="links" aria-label="Sections"><a href="#explore">Explore</a><a href="#plans">Plans</a><a href="#how">How to use</a></nav>
 </div></header>
 
 <main>
-<section class="hero" aria-label="KK House 3D Plan">
+<section class="hero" aria-label="KK House 3D Plan" style="padding:0">
+  <picture>
+    <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/hero-tall.jpg">
+    <img src="assets/hero.jpg" alt="KK House in 3D: a white two-storey house with wooden shutters, front steps, a lawn and a gate" fetchpriority="high">
+  </picture>
   <div class="wrap">
     <div class="eyebrow">Interactive 3D plan</div>
-    <h1 class="serif">KK House 3D Plan</h1>
-    <p>A two-storey house modelled straight from its ground and first floor plans. Turn it around, lift each floor out as a map, walk through every room at eye level, and see it by day, at sunset and at night.</p>
+    <h1 class="serif">KK House</h1>
+    <p>A two-storey home, modelled from its plans. Walk through every room, by day and by night.</p>
     <div class="btns">
-      <a class="btn primary" href="house/">Open the 3D house →</a>
-      <a class="btn light play" href="house/?tour=1">Play the tour</a>
-      <a class="btn light" href="house/?walk=1">Walk through the rooms</a>
+      <a class="btn primary" href="house/">Open the 3D house</a>
+      <a class="link" href="house/?tour=1"><span class="pl"></span>Play the tour</a>
     </div>
   </div>
+  <a class="cue" href="#explore" aria-label="Scroll to see more"></a>
 </section>
 
 <div class="facts" aria-label="Key figures"><div class="wrap">
-  <div class="fact"><b>2 floors</b><span>Ground and first, ready for one more</span></div>
-  <div class="fact"><b>~1,350 sq ft</b><span>Built-up area on each floor</span></div>
-  <div class="fact"><b>15 places</b><span>13 rooms, the front lawn and the angan to walk through</span></div>
-  <div class="fact"><b>21 pillars</b><span>RCC frame at the points on the plans</span></div>
+  <div class="fact"><b>2 floors</b><span>Ready for one more</span></div>
+  <div class="fact"><b>~1,350 sq ft</b><span>On each floor</span></div>
+  <div class="fact"><b>15 places</b><span>Rooms, lawn and angan to walk through</span></div>
+  <div class="fact"><b>21 pillars</b><span>RCC frame from the plans</span></div>
 </div></div>
 
 <section id="explore">
   <div class="wrap">
-    <h2 class="serif">What you can explore</h2>
-    <p class="lead">Everything runs in the browser, on a computer or a phone, in portrait or landscape. Nothing to install.</p>
+    <h2 class="serif">Explore</h2>
+    <p class="lead">Runs in the browser on a phone or a computer. Nothing to install.</p>
     <div class="grid">
-      <article class="card"><img src="assets/room.jpg" alt="First floor dining hall and lounge at eye level" loading="lazy">
-        <div class="t"><h3>Walk through every room</h3><p>Pick a floor and it lifts out as a map. Glide into any room at eye level, look around in 360°, and walk from room to room, up the stair and out to the lawn.</p><a href="house/?walk=1">Start walking →</a></div></article>
-      <article class="card"><img src="assets/plan.jpg" alt="Top view of the ground floor with furniture" loading="lazy">
-        <div class="t"><h3>Floors from the plans</h3><p>Every wall, door, window and pillar sits on its line in the drawings. See each floor alone, both together or side by side, with the plan drawing laid underneath.</p><a href="house/">Open the model →</a></div></article>
-      <article class="card"><img src="assets/lawn.jpg" alt="Front lawn, steps and gate" loading="lazy">
-        <div class="t"><h3>Day, sunset and night</h3><p>Switch the time of day. At night the windows glow and the porch, gate and garden path lights come on. Every group of lights, and every room, has its own switch.</p><a href="house/">Try it →</a></div></article>
-      <article class="card"><img src="assets/room-warm.jpg" alt="The same room in the warm cream and oak look" loading="lazy">
-        <div class="t"><h3>Interior looks</h3><p>Cool (pale ash, white marble, deep teal), Warm (cream and light oak) or Classic (walnut and emerald). Outside colours and wall patterns can be changed too.</p><a href="house/">Change the look →</a></div></article>
-      <article class="card"><img src="assets/structure.jpg" alt="The RCC frame of columns and beams" loading="lazy">
-        <div class="t"><h3>Structure, ready for a floor more</h3><p>An RCC frame with indicative column, beam, slab and footing sizes, and bars left on the roof for a future floor.</p><a href="house/">See the structure →</a></div></article>
-      <article class="card"><img src="assets/site.jpg" alt="The house on its site with the neighbouring buildings" loading="lazy">
-        <div class="t"><h3>Cool, dust-proof and on its site</h3><p>No glass: grills outside and wooden shutters inside. Sun screens for the hot sides, a heat plan for each floor, a raised plinth, and ideas for the parking area next door.</p><a href="house/">Explore the site →</a></div></article>
+      <a class="card" href="house/?walk=1"><img src="assets/room.jpg" alt="First floor dining hall and lounge at eye level" loading="lazy">
+        <div class="t"><h3>Every room</h3><p>Glide in at eye level, look around in 360°, and walk from room to room.</p><span class="go">Start walking →</span></div></a>
+      <a class="card" href="house/"><img src="assets/plan.jpg" alt="The ground floor lifted out as a map" loading="lazy">
+        <div class="t"><h3>Floor by floor</h3><p>Each floor lifts out as a map, true to the drawings.</p><span class="go">Open the model →</span></div></a>
+      <a class="card" href="house/"><img src="assets/night.jpg" alt="The house at night with the windows and garden lights on" loading="lazy">
+        <div class="t"><h3>Day and night</h3><p>Day, sunset or night, with lights you can switch.</p><span class="go">Try it →</span></div></a>
+      <a class="card" href="house/"><img src="assets/room-warm.jpg" alt="The same room in the warm cream and oak look" loading="lazy">
+        <div class="t"><h3>Interior looks</h3><p>Cool, Warm or Classic, plus outside colours and patterns.</p><span class="go">Change the look →</span></div></a>
+      <a class="card" href="house/"><img src="assets/structure.jpg" alt="The RCC frame of columns and beams" loading="lazy">
+        <div class="t"><h3>Structure</h3><p>An RCC frame with indicative sizes, ready for a floor more.</p><span class="go">See the frame →</span></div></a>
+      <a class="card" href="house/"><img src="assets/site.jpg" alt="The house on its site with the road, the lawn and the parking area" loading="lazy">
+        <div class="t"><h3>Cool and on its site</h3><p>Grills and wooden shutters, sun screens, a raised plinth and parking ideas.</p><span class="go">Explore the site →</span></div></a>
     </div>
   </div>
 </section>
@@ -125,43 +153,42 @@ footer a{color:#fff}
   <div class="wrap split">
     <div>
       <h2 class="serif">Built from the drawings</h2>
-      <p class="lead">The model was measured from the two floor plans and checked line by line against them.</p>
       <ul class="ticks">
-        <li>Ground floor: two bedrooms, a guest room, two baths, a dining hall set away from the washrooms, a modular kitchen and an outer hall.</li>
-        <li>First floor: two bedrooms, a guest room, two baths, a large dining hall with a lounge, and a second modular kitchen.</li>
-        <li>A dog-leg stair, open underneath, with a bench and shoe cabinet below the landing.</li>
-        <li>A front lawn with straight steps to the gate, and side steps from the middle of the house down into the angan.</li>
+        <li>Ground floor: two bedrooms, a guest room, two baths, dining hall, modular kitchen and outer hall.</li>
+        <li>First floor: the same rooms, with a large dining hall and lounge.</li>
+        <li>An open stair, a front lawn with steps to the gate, and side steps down to the angan.</li>
       </ul>
-      <div class="btns"><a class="btn dark" href="house/">Open the 3D house →</a></div>
+      <a class="btn dark" href="house/">Open the 3D house</a>
     </div>
-    <img src="assets/hero.jpg" alt="The house from the front, with the steps, lawn and gate" loading="lazy">
+    <img src="assets/lawn.jpg" alt="The front lawn, steps and gate at sunset" loading="lazy">
   </div>
 </section>
 
 <section class="howto" id="how">
   <div class="wrap">
     <h2 class="serif">How to use it</h2>
-    <p class="lead">The bar at the top of the 3D page always shows where you are and takes you anywhere in one tap.</p>
+    <p class="lead">The bar on the 3D page takes you anywhere in one tap.</p>
     <div class="steps">
-      <div><b>Look around outside</b><p>Drag to turn, scroll or pinch to zoom. Point at a floor to light it up.</p></div>
-      <div><b>Lift out a floor</b><p>Click a floor, or Ground floor and First floor in the top bar, to see it as a map.</p></div>
-      <div><b>Step into a room</b><p>Pick a room on the map or from Rooms. Use the door buttons, the small plan, or Next to move on.</p></div>
-      <div><b>Play the tour</b><p>A guided tour of about ten minutes, with pause and stop. Good for showing others.</p></div>
+      <div><b>Look around</b><p>Drag or swipe to turn. Pinch or scroll to zoom.</p></div>
+      <div><b>Pick a floor</b><p>Tap Ground or First to see it as a map.</p></div>
+      <div><b>Step into a room</b><p>Tap a room, then use the doors or Next.</p></div>
+      <div><b>Play the tour</b><p>About ten minutes, with pause and stop.</p></div>
     </div>
   </div>
 </section>
 
-<section id="structure">
+<section class="cta">
   <div class="wrap">
-    <h2 class="serif">A note on the structure</h2>
-    <p class="note">The column, beam, slab and footing sizes in the model are indicative starting points only. A licensed structural engineer must design and sign off the final sizes and steel after a soil test. Site sizes around the house are estimates.</p>
-    <div class="btns" style="margin-top:22px"><a class="btn primary" href="house/">Open the 3D house →</a><a class="btn dark play" href="house/?tour=1">Play the tour</a></div>
+    <h2 class="serif">See it for yourself</h2>
+    <p>Open the model and walk in.</p>
+    <div class="btns"><a class="btn primary" href="house/">Open the 3D house</a><a class="link" href="house/?tour=1"><span class="pl"></span>Play the tour</a></div>
+    <p class="note">Column, beam, slab and footing sizes in the model are indicative only. A licensed structural engineer must design and sign off the final sizes and steel after a soil test. Site sizes are estimates.</p>
   </div>
 </section>
 </main>
 
 <footer><div class="wrap">
-  <span>KK House 3D Plan · interactive 3D model built with three.js</span>
+  <span>KK House 3D Plan · built with three.js</span>
   <span><a href="house/">3D house</a> · <a href="house/?tour=1">Tour</a> · <a href="house/?walk=1">Walk-through</a></span>
 </div></footer>
 </body>
