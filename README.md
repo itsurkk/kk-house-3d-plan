@@ -30,7 +30,7 @@ To run it locally, open `index.html` in a browser, or serve the folder with any 
 
 ## Version 1
 
-The first version is kept under the git tag `v1`.
+The first version is commit `981e940` in this repository's history; checking it out brings version 1 back.
 
 ## Note
 
