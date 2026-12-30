@@ -1,0 +1,33 @@
+# KK House 3D Plan
+
+An interactive 3D model of a two-storey house, built from its ground and first floor plans.
+
+**Live site:** https://itsurkk.github.io/kk-house-3d-plan/
+
+![KK House from the front](assets/hero.jpg)
+
+## What you can do
+
+- **Walk through every room** at eye level, move from room to room, up the stair and out to the lawn.
+- **Lift out a floor** as a map, or see the floors together or side by side, with the plan drawing underneath.
+- **Day, sunset and night**, with switchable lights for each group and each room.
+- **Interior looks**: Cool, Warm and Classic, plus outside colours and wall patterns.
+- **Structure**: an RCC frame with indicative sizes, ready for a future floor.
+- **Sun shading and a heat plan** for each floor.
+- **Guided tour** of about ten minutes, with pause and stop.
+
+Quick links: [3D house](house/) · [Play the tour](house/?tour=1) · [Walk-through](house/?walk=1)
+
+## How it's built
+
+- `index.html` is the portfolio front page.
+- `house/index.html` is the 3D page: one self-contained file with [three.js](https://threejs.org) r160 bundled in, so it needs no server or build step and works on phones.
+- `assets/` holds the pictures used on the front page.
+
+To run it locally, open `index.html` in a browser, or serve the folder with any static server, for example `python3 -m http.server`.
+
+## Note
+
+Column, beam, slab and footing sizes in the model are indicative only. A licensed structural engineer must design and sign off the final sizes and steel after a soil test. Site sizes around the house are estimates.
+
+three.js is © its authors and used under the MIT licence.
